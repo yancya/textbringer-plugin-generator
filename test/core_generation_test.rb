@@ -44,6 +44,16 @@ class CoreGenerationTest < Test::Unit::TestCase
     end
   end
 
+  test "generation refuses an existing destination without changing its contents" do
+    Dir.mkdir("textbringer-foo")
+    File.write("textbringer-foo/README.md", "local edits")
+
+    assert_raise(Errno::EEXIST) { generate }
+
+    assert_equal("local edits", File.read("textbringer-foo/README.md"))
+    assert_equal(["README.md"], Dir.children("textbringer-foo"))
+  end
+
   test "generated gemspec is valid and named textbringer-<name>" do
     generate
 

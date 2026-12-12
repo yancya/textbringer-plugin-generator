@@ -43,7 +43,7 @@ module Textbringer
         end
 
         def create_directory_structure
-          FileUtils.mkdir_p(gem_name)
+          Dir.mkdir(gem_name)
           FileUtils.mkdir_p("#{gem_name}/lib/textbringer/#{name}")
           if test_framework == "rspec"
             FileUtils.mkdir_p("#{gem_name}/spec")
